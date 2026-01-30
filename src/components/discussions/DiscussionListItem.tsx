@@ -112,6 +112,14 @@ const DiscussionListItem: React.FC<DiscussionListItemProps> = ({
   const isPendingOutgoing =
     discussion.status === DiscussionStatus.PENDING &&
     discussion.direction === DiscussionDirection.INITIATED;
+  const statusBadge =
+    discussion.status === DiscussionStatus.SEND_FAILED
+      ? 'Send failed'
+      : discussion.status === DiscussionStatus.BROKEN
+        ? 'Broken'
+        : discussion.status === DiscussionStatus.RECONNECTING
+          ? 'Reconnecting'
+          : undefined;
 
   return (
     <div
@@ -141,6 +149,11 @@ const DiscussionListItem: React.FC<DiscussionListItemProps> = ({
                 {isPendingOutgoing && (
                   <span className="inline-flex items-center px-2 rounded-full text-[10px] font-medium bg-badge text-badge-foreground border border-badge-border">
                     Waiting approval
+                  </span>
+                )}
+                {statusBadge && (
+                  <span className="inline-flex items-center px-2 rounded-full text-[10px] font-medium bg-badge text-badge-foreground border border-badge-border">
+                    {statusBadge}
                   </span>
                 )}
                 {lastMessage && (

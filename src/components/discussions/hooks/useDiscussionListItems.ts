@@ -215,6 +215,7 @@ export function useVirtualItems(
         // We just need to separate into sections while preserving that order
         const pendingDiscussions: Discussion[] = [];
         const activeDiscussions: Discussion[] = [];
+        const attentionDiscussions: Discussion[] = [];
 
         // filteredDiscussions is already sorted by the store (status priority + activity time)
         filteredDiscussions.forEach(discussion => {
@@ -222,6 +223,12 @@ export function useVirtualItems(
             pendingDiscussions.push(discussion);
           } else if (discussion.status === DiscussionStatus.ACTIVE) {
             activeDiscussions.push(discussion);
+          } else if (
+            discussion.status === DiscussionStatus.SEND_FAILED ||
+            discussion.status === DiscussionStatus.BROKEN ||
+            discussion.status === DiscussionStatus.RECONNECTING
+          ) {
+            attentionDiscussions.push(discussion);
           }
         });
 
@@ -256,6 +263,28 @@ export function useVirtualItems(
           });
 
           activeDiscussions.forEach(discussion => {
+            const contact = contactsMap.get(discussion.contactUserId);
+            if (contact) {
+              items.push({
+                type: 'discussion',
+                discussion,
+                contact,
+                lastMessage: lastMessages.get(discussion.contactUserId),
+                isSelected: discussion.contactUserId === activeUserId,
+              });
+            }
+          });
+        }
+
+        // Add attention section for failed/broken/reconnecting discussions
+        if (attentionDiscussions.length > 0) {
+          items.push({
+            type: 'header',
+            label: 'Needs attention',
+            key: 'header-attention',
+          });
+
+          attentionDiscussions.forEach(discussion => {
             const contact = contactsMap.get(discussion.contactUserId);
             if (contact) {
               items.push({
