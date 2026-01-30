@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 import { KeyboardResize } from '@capacitor/keyboard';
 
 const config: CapacitorConfig = {
-  appId: 'net.massa.gossip',
+  appId: 'net.marek.gossip',
   appName: 'Gossip',
   webDir: 'dist',
   ios: {

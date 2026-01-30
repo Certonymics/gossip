@@ -101,23 +101,23 @@ EXTERNAL SOURCES:
     :path: "../../node_modules/@capacitor/status-bar"
 
 SPEC CHECKSUMS:
-  AparajitaCapacitorBiometricAuth: c7edb43d80486150b81224d3ff7e950b37a3c2f1
-  AparajitaCapacitorSecureStorage: 502bff73187cf9d0164459458ccf47ec65d5895a
-  Capacitor: 341ff7cf652ec695d1a8ebf604db448ac7b6d635
-  CapacitorApp: 3963a84197280757b84f126afd1520a85ae3b092
-  CapacitorBackgroundRunner: 42d96bda7db8add43a59330179c2931987ffbfd5
-  CapacitorBarcodeScanner: b56bf5972818c8ef6f7ca27e877dbfd7d1345ef0
-  CapacitorCommunityPrivacyScreen: 682470c41cce325d7a85b95907887919d4694066
+  AparajitaCapacitorBiometricAuth: 99cdefca494a247c5d728a66df21d6f0b02a658e
+  AparajitaCapacitorSecureStorage: f0e22d010964f50d57c233754da959a5fcf18915
+  Capacitor: 79e40e5e76f852965dce30406c65253fa154e24a
+  CapacitorApp: cfa0120a1f3a6f69d4d37d3041782aa5c5167d0b
+  CapacitorBackgroundRunner: ec94150aa57a13752f2c52b782f2ebc12b6e170c
+  CapacitorBarcodeScanner: 59dc9f3970a50a366b634a936cac187275ec8abe
+  CapacitorCommunityPrivacyScreen: 088ffe903fe97c6de54f31407d1bc72c2528a5fc
   CapacitorCordova: 5dc3912d25ef770a3fe0f431bb65c9fbfa2e92f9
-  CapacitorDevice: 9a16fb36a19ff391bf75afbe3cf16f883b3b3aa0
-  CapacitorFilesystem: 2cb7c29536024668f333266a2177f8c10bbd9c98
-  CapacitorKeyboard: d7868c079a4d5277a3deca27a10a488fcbbb8b69
-  CapacitorLocalNotifications: 177cfbf8228d9bd82a147e094cb7984d7afb9e29
-  CapacitorNetwork: 156f8096cbbce5337eb1769fcc0d6adc4b85d3f3
-  CapacitorPluginSafeArea: 9d0682951c011bf0b36e513a89103c5fbff7ac49
-  CapacitorPreferences: 443fabe9670226200e595658a87ef0b1566716d4
-  CapacitorShare: 12f1d192170cbcf9f108fd675ac8e343761a4638
-  CapacitorStatusBar: 312e2e67928dfe9514c4a8916a1fd610552f5f35
+  CapacitorDevice: 56baac70d6493c42756676d521e99eea5cc83e71
+  CapacitorFilesystem: 608bca984a5b6b2cba85a2972ea22974a37659d8
+  CapacitorKeyboard: 0a2e7c0635ccf3db60abed14bd6f35147ce25942
+  CapacitorLocalNotifications: b0003a1b69c95badd88f9cb56b1965ace20eb346
+  CapacitorNetwork: e03b0c02b4a9d76e58c19e15e9e0c200929529b9
+  CapacitorPluginSafeArea: 5c90e7423e8129641686afe8ae6084b65b20527e
+  CapacitorPreferences: 83f13cc19660ca9649a4769ec255be93f8c2ff68
+  CapacitorShare: 703a2744f755982f1a4950f5120bea9763d6dfea
+  CapacitorStatusBar: c6fa2d404083e41d145ea56698707a6986d4428b
   IONFilesystemLib: 89258b8e3e85465da93127d25d7ce37f977e8a6f
   KeychainSwift: 4a71a45c802fd9e73906457c2dcbdbdc06c9419d
   OSBarcodeLib: 57987d2eb1f916f701f4554e20e349b3cb83f023

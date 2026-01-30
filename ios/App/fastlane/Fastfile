@@ -38,7 +38,7 @@ platform :ios do
       readonly: false,   # Create certificates if needed
       app_identifier: [
         "net.massa.gossip",
-        "net.massa.gossip.GossipShareExtension"
+        "net.marek.gossip.GossipShareExtension"
       ],
       api_key: api_key   # Use API Key for authentication
     )
@@ -52,7 +52,7 @@ platform :ios do
       targets: ["Gossip"],
       profile_name: "match AppStore net.massa.gossip",
       code_sign_identity: "Apple Distribution",
-      bundle_identifier: "net.massa.gossip"
+      bundle_identifier: "net.marek.gossip"
     )
 
     # Share extension target
@@ -61,9 +61,9 @@ platform :ios do
       path: "App.xcodeproj",
       team_id: ENV["APPLE_TEAM_ID"],
       targets: ["GossipShareExtension"],
-      profile_name: "match AppStore net.massa.gossip.GossipShareExtension",
+      profile_name: "match AppStore net.marek.gossip.GossipShareExtension",
       code_sign_identity: "Apple Distribution",
-      bundle_identifier: "net.massa.gossip.GossipShareExtension"
+      bundle_identifier: "net.marek.gossip.GossipShareExtension"
     )
     
     # Build the app with manual signing using Match certificates
@@ -150,4 +150,3 @@ platform :ios do
     UI.error("❌ Error in lane '#{lane}': #{exception.message}")
   end
 end
-
