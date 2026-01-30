@@ -11,6 +11,7 @@ import ContactAvatar from '../avatar/ContactAvatar';
 import Button from '../ui/Button';
 import BackButton from '../ui/BackButton';
 import HeaderBar from '../ui/HeaderBar';
+import CertonymisedBadge from '../ui/CertonymisedBadge';
 import { ROUTES } from '../../constants/routes';
 
 interface DiscussionHeaderProps {
@@ -99,8 +100,11 @@ const DiscussionHeader: React.FC<DiscussionHeaderProps> = ({
             )}
           </div>
           <div className="flex-1 min-w-0 text-left">
-            <h1 className="text-xl font-semibold text-foreground truncate leading-tight">
-              {displayName}
+            <h1 className="text-xl font-semibold text-foreground leading-tight">
+              <span className="inline-flex items-center gap-1 min-w-0">
+                <span className="truncate">{displayName}</span>
+                <CertonymisedBadge accountId={contact.userId} size="sm" />
+              </span>
             </h1>
             {isPendingOutgoing && (
               <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-accent text-accent-foreground border border-border">

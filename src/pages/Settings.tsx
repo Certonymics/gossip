@@ -7,6 +7,7 @@ import { gossipSdk } from '@massalabs/gossip-sdk';
 import Button from '../components/ui/Button';
 import UserIdDisplay from '../components/ui/UserIdDisplay';
 import CopyClipboard from '../components/ui/CopyClipboard';
+import CertonymisedBadge from '../components/ui/CertonymisedBadge';
 import { ROUTES } from '../constants/routes';
 import {
   LogOut,
@@ -185,9 +186,12 @@ const Settings = (): React.ReactElement => {
           <div className="flex-1 min-w-0">
             <div className="mb-2 flex items-center gap-2">
               <p className="text-xs text-muted-foreground shrink-0">Name:</p>
-              <h3 className="text-base font-semibold text-foreground truncate">
-                {userProfile?.username || 'Account name'}
-              </h3>
+              <div className="flex items-center gap-1 min-w-0">
+                <h3 className="text-base font-semibold text-foreground truncate">
+                  {userProfile?.username || 'Account name'}
+                </h3>
+                <CertonymisedBadge accountId={userProfile?.userId} size="sm" />
+              </div>
               <button
                 onClick={() => setIsUsernameModalOpen(true)}
                 className="shrink-0 p-1 rounded-lg hover:bg-muted transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"

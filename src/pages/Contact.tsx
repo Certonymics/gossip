@@ -11,6 +11,7 @@ import PageHeader from '../components/ui/PageHeader';
 import PageLayout from '../components/ui/PageLayout';
 import UserIdDisplay from '../components/ui/UserIdDisplay';
 import BaseModal from '../components/ui/BaseModal';
+import CertonymisedBadge from '../components/ui/CertonymisedBadge';
 import { Check, Edit2, Trash2 } from 'react-feather';
 import { UserPublicKeys, gossipSdk } from '@massalabs/gossip-sdk';
 import { DiscussionStatus } from '../db';
@@ -148,8 +149,11 @@ const Contact: React.FC = () => {
         <ContactAvatar contact={contact} size={14} />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">
-            <p className="text-base font-semibold text-foreground truncate">
-              {displayName}
+            <p className="text-base font-semibold text-foreground">
+              <span className="inline-flex items-center gap-1 min-w-0">
+                <span className="truncate">{displayName}</span>
+                <CertonymisedBadge accountId={contact.userId} size="sm" />
+              </span>
             </p>
 
             <button

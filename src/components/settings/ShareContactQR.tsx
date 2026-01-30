@@ -4,10 +4,12 @@ import { Check, Copy } from 'react-feather';
 
 import { PrivacyGraphic } from '../graphics';
 import { formatUserId } from '@massalabs/gossip-sdk';
+import CertonymisedBadge from '../ui/CertonymisedBadge';
 
 interface ShareContactQRProps {
   deepLinkUrl: string;
   userId: string;
+  userName?: string;
   mnsDomains?: string[];
   onQRCodeGenerated?: (qrDataUrl: string) => void;
 }
@@ -15,6 +17,7 @@ interface ShareContactQRProps {
 const ShareContactQR: React.FC<ShareContactQRProps> = ({
   deepLinkUrl,
   userId,
+  userName,
   mnsDomains,
   onQRCodeGenerated,
 }) => {
@@ -174,6 +177,14 @@ const ShareContactQR: React.FC<ShareContactQRProps> = ({
 
       {/* MNS Domains and User ID with copy functionality */}
       <div className="flex flex-col gap-2 w-full max-w-xs" ref={containerRef}>
+        {userName && (
+          <div className="flex items-center gap-1 min-w-0">
+            <span className="text-sm font-semibold text-foreground truncate">
+              {userName}
+            </span>
+            <CertonymisedBadge accountId={userId} size="sm" />
+          </div>
+        )}
         {mnsDomains && mnsDomains.length > 0 && (
           <div className="flex flex-col gap-1.5">
             <p className="text-[10px] font-medium text-muted-foreground text-left tracking-wider">

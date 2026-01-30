@@ -5,6 +5,7 @@ import { biometricService } from '../services/biometricService';
 import AccountSelection from '../components/account/AccountSelection';
 import AccountImport from '../components/account/AccountImport';
 import Button from '../components/ui/Button';
+import CertonymisedBadge from '../components/ui/CertonymisedBadge';
 import RoundedInput from '../components/ui/RoundedInput';
 import { useNavigate } from 'react-router-dom';
 import { ROUTES } from '../constants/routes';
@@ -199,6 +200,7 @@ const Login: React.FC<LoginProps> = React.memo(
     };
 
     const displayUsername = currentAccount?.username;
+    const displayAccountId = currentAccount?.userId;
 
     // Always try biometric first if available, regardless of account type
     const shouldTryBiometricFirst = biometricMethodAvailable;
@@ -240,8 +242,12 @@ const Login: React.FC<LoginProps> = React.memo(
                 {displayUsername ? (
                   <>
                     Welcome back,{' '}
-                    <span className="text-blue-700 dark:text-blue-400 text-4xl">
+                    <span className="text-blue-700 dark:text-blue-400 text-4xl inline-flex items-center gap-2">
                       {displayUsername}
+                      <CertonymisedBadge
+                        accountId={displayAccountId}
+                        size="lg"
+                      />
                     </span>
                   </>
                 ) : (

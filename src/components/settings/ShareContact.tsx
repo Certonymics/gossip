@@ -63,6 +63,7 @@ const ShareContact: React.FC<ShareContactProps> = ({
         <ShareContactQR
           deepLinkUrl={deepLinkUrl}
           userId={userId}
+          userName={userName}
           mnsDomains={mnsDomains}
           onQRCodeGenerated={setQrDataUrl}
         />

@@ -12,6 +12,7 @@ import BaseModal from '../ui/BaseModal';
 import ContactNameModal from '../ui/ContactNameModal';
 import Button from '../ui/Button';
 import { useDiscussionStore } from '../../stores/discussionStore';
+import CertonymisedBadge from '../ui/CertonymisedBadge';
 
 export type LastMessageInfo = { content: string; timestamp: Date } | undefined;
 
@@ -142,8 +143,13 @@ const DiscussionListItem: React.FC<DiscussionListItemProps> = ({
           <ContactAvatar contact={contact} size={12} />
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-medium text-foreground truncate">
-                {discussion.customName || contact.name}
+              <h3 className="text-sm font-medium text-foreground">
+                <span className="inline-flex items-center gap-1 min-w-0">
+                  <span className="truncate">
+                    {discussion.customName || contact.name}
+                  </span>
+                  <CertonymisedBadge accountId={contact.userId} size="sm" />
+                </span>
               </h3>
               <div className="flex items-center gap-2">
                 {isPendingOutgoing && (

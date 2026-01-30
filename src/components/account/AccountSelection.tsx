@@ -6,6 +6,7 @@ import { formatDate } from '../../utils/timeUtils';
 import Button from '../ui/Button';
 import PageHeader from '../ui/PageHeader';
 import PageLayout from '../ui/PageLayout';
+import CertonymisedBadge from '../ui/CertonymisedBadge';
 
 interface AccountSelectionProps {
   onBack: () => void;
@@ -157,8 +158,9 @@ const AccountSelection: React.FC<AccountSelectionProps> = ({
                 <div className="flex items-center gap-3">
                   {getAccountIcon(account)}
                   <div className="flex-1 min-w-0">
-                    <h3 className="font-semibold text-foreground truncate">
-                      {account.username}
+                    <h3 className="font-semibold text-foreground flex items-center gap-1 min-w-0">
+                      <span className="truncate">{account.username}</span>
+                      <CertonymisedBadge accountId={account.userId} size="sm" />
                     </h3>
                     <p className="text-sm text-muted-foreground">
                       {formatAccountType(account)} • Created{' '}
